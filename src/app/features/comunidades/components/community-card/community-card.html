@@ -1,0 +1,66 @@
+<article class="community-card">
+
+  <!-- PARTE SUPERIOR: FOTO Y DATOS -->
+  <div class="card-cover">
+
+    <img
+      class="campus-image"
+      [src]="comunidad.imagen || '/Universidad.png'"
+      [alt]="'Campus de ' + comunidad.nombre"
+    >
+
+    <div class="cover-overlay"></div>
+
+    <!-- LOGO -->
+    <div class="community-logo">
+
+      @if (comunidad.logo) {
+        <img
+          [src]="comunidad.logo"
+          [alt]="'Logo de ' + comunidad.nombre"
+        >
+      } @else {
+        <i class="bi bi-bank"></i>
+      }
+
+    </div>
+
+    <!-- INFORMACIÓN -->
+    <div class="community-info">
+
+      <h3>{{ comunidad.nombre }}</h3>
+
+      <p>{{ comunidad.institucion }}</p>
+
+      <span class="community-description">
+        {{ comunidad.descripcion || 'Conecta con tu comunidad universitaria' }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- PARTE INFERIOR -->
+  <div class="card-footer">
+
+    <div class="members">
+
+      <i class="bi bi-people-fill"></i>
+
+      <span>
+        {{ comunidad.miembros | number }} miembros
+      </span>
+
+    </div>
+
+    <a
+      [routerLink]="['/comunidades', comunidad.id, 'entrar']"
+      class="enter-button"
+    >
+      Entrar en la comunidad
+      <i class="bi bi-arrow-right"></i>
+    </a>
+
+  </div>
+
+</article>
