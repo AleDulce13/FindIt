@@ -1,0 +1,208 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.community-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf6;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(35, 20, 80, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(54, 30, 110, 0.13);
+  }
+}
+
+// PARTE SUPERIOR
+
+.card-cover {
+  position: relative;
+  min-height: 112px;
+  padding: 17px 12px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f2edfc;
+}
+
+.campus-image {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cover-overlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff 42%,
+    rgba(255, 255, 255, 0.88) 58%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+// LOGO
+
+.community-logo {
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeaf6;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  img {
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    object-fit: contain;
+  }
+
+  i {
+    color: #5121bc;
+    font-size: 25px;
+  }
+}
+
+// INFORMACIÓN
+
+.community-info {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 65%;
+
+  h3 {
+    margin: 0 0 5px;
+    color: #25203d;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: #514b61;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .community-description {
+    display: block;
+    margin-top: 5px;
+    color: #716a7d;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+}
+
+// PIE DE TARJETA
+
+.card-footer {
+  min-height: 43px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff;
+}
+
+.members {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  color: #5121bc;
+  background: #f1eaff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  i {
+    font-size: 12px;
+  }
+}
+
+.enter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 20px;
+  color: #fff;
+  background: #5121bc;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #39148f;
+  }
+}
+
+// RESPONSIVE
+
+@media (max-width: 500px) {
+
+  .card-cover {
+    min-height: 125px;
+    padding: 14px 10px;
+  }
+
+  .community-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .community-info {
+    max-width: 75%;
+
+    h3 {
+      font-size: 12px;
+    }
+
+    p {
+      font-size: 9px;
+    }
+
+    .community-description {
+      font-size: 9px;
+    }
+  }
+
+  .card-footer {
+    flex-wrap: wrap;
+  }
+
+  .enter-button {
+    font-size: 9px;
+  }
+}

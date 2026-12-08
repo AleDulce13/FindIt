@@ -1,0 +1,258 @@
+
+<!-- ENCABEZADO -->
+<app-communities-header />
+
+<main>
+
+  <!-- PRESENTACIÓN PRINCIPAL -->
+  <section class="hero" id="inicio">
+
+    <!-- TEXTO IZQUIERDO -->
+    <div class="hero-content" id="acerca">
+
+      <span class="hero-label">
+        <i class="bi bi-stars"></i>
+        Conecta · Encuentra · Comparte
+      </span>
+
+      <h1>
+        Bienvenido a <span>FindIt</span>
+      </h1>
+
+      <p>
+        Una plataforma universitaria diseñada para conectar
+        comunidades, reportar y encontrar objetos, y mantenerte
+        informado con comunicaciones importantes de tu institución.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#comunidades" class="primary-button">
+          <i class="bi bi-people-fill"></i>
+          Explorar comunidades
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- IMAGEN DEL CAMPUS Y ELEMENTOS VISUALES -->
+    <div class="hero-image">
+
+      <img
+        class="campus-image"
+        src="/Universidad.png"
+        alt="Campus universitario"
+      >
+
+      <!-- TELÉFONO -->
+      <div class="phone-card">
+
+        <div class="phone-camera"></div>
+
+        <img
+          src="/Icono.png"
+          alt="Logo de FindIt"
+        >
+
+        <h2>FindIt</h2>
+
+        <p>
+          Tu comunidad,<br>
+          más conectada
+        </p>
+
+      </div>
+
+      <!-- ELEMENTOS DECORATIVOS -->
+      <div class="hero-decoration">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- TARJETA DE COMUNICACIONES -->
+      <div class="feature-card feature-one">
+        <i class="bi bi-megaphone-fill"></i>
+
+        <span>
+          <strong>Comunicaciones</strong>
+          importantes
+        </span>
+      </div>
+
+      <!-- TARJETA DE OBJETOS -->
+      <div class="feature-card feature-two">
+        <i class="bi bi-search"></i>
+
+        <span>
+          <strong>Objetos</strong>
+          perdidos y encontrados
+        </span>
+      </div>
+
+      <!-- TARJETA DE COMUNIDAD -->
+      <div class="feature-card feature-three">
+        <i class="bi bi-people-fill"></i>
+
+        <span>
+          <strong>Una comunidad</strong>
+          más unida
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COMUNIDADES DISPONIBLES -->
+  <section class="communities-section" id="comunidades">
+
+    <div class="section-heading">
+
+      <div class="heading-title">
+
+        <i class="bi bi-bank"></i>
+
+        <div>
+          <h2>Comunidades disponibles</h2>
+
+          <p>
+            Selecciona tu institución para acceder a su comunidad.
+          </p>
+        </div>
+
+      </div>
+
+      <span class="view-all">
+        {{ comunidades.length }} 
+        {{ comunidades.length === 1 ? 'comunidad disponible' : 'comunidades disponibles' }}
+      </span>
+
+    </div>
+
+    <!-- ESTADO DE CARGA -->
+    @if (cargando) {
+
+      <div class="loading-message">
+        <i class="bi bi-arrow-repeat"></i>
+        Cargando comunidades...
+      </div>
+
+    }
+
+    <!-- ESTADO DE ERROR -->
+    @else if (error) {
+
+      <div class="empty-message">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        <p>No fue posible cargar las comunidades.</p>
+
+        <button (click)="cargarComunidades()">
+          <i class="bi bi-arrow-clockwise"></i>
+          Intentar nuevamente
+        </button>
+
+      </div>
+
+    }
+
+    <!-- SIN COMUNIDADES -->
+    @else if (comunidades.length === 0) {
+
+      <div class="empty-message">
+
+        <i class="bi bi-building"></i>
+
+        <p>
+          Todavía no existen comunidades disponibles.
+        </p>
+
+      </div>
+
+    }
+
+    <!-- LISTADO DE COMUNIDADES -->
+@else {
+  <div class="communities-grid">
+
+    @for (comunidad of comunidades; track comunidad.id) {
+
+      <app-community-card
+        [comunidad]="comunidad"
+      />
+
+    }
+
+  </div>
+}
+
+  </section>
+
+  <!-- ACCESO PARA ADMINISTRADORES -->
+  <app-admin-access />
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="footer" id="ayuda">
+
+  <a routerLink="/" class="footer-brand">
+    <span>FindIt</span>
+  </a>
+
+  <p class="footer-slogan">
+    Tu comunidad, más conectada
+  </p>
+
+  <div class="footer-links">
+
+    <a href="mailto:contacto@findit.com">
+      Contacto
+    </a>
+
+    <a routerLink="/privacidad">
+      Privacidad
+    </a>
+
+    <a routerLink="/terminos">
+      Términos
+    </a>
+
+  </div>
+
+  <div class="social-links">
+
+    <a
+      href="https://github.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+    >
+      <i class="bi bi-github"></i>
+    </a>
+
+    <a
+      href="https://youtube.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="YouTube"
+    >
+      <i class="bi bi-youtube"></i>
+    </a>
+
+    <a
+      href="https://x.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="X"
+    >
+      <i class="bi bi-twitter-x"></i>
+    </a>
+
+  </div>
+
+</footer>
