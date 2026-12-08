@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-admin-access',
@@ -7,4 +7,17 @@ import { RouterLink } from '@angular/router';
   templateUrl: './admin-access.html',
   styleUrl: './admin-access.scss',
 })
-export class AdminAccess {}
+export class AdminAccess {
+
+  private router = inject(Router);
+
+  entrarAdministrador(): void {
+
+  this.router.navigate(['/login'], {
+    queryParams: {
+      tipo: 'admin'
+    }
+  });
+
+}
+}

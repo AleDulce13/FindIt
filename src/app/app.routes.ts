@@ -6,22 +6,36 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/comunidades/pages/comunidades-page/comunidades-page')
         .then(m => m.ComunidadesPage)
-  },
+    },
 
-  {
+    {
     path: 'auth/login',
     loadComponent: () =>
-      import('./features/auth/pages/login-page/login-page')
-        .then(m => m.LoginPage)
+      import('./features/auth/pages/login/login')
+        .then(m => m.Login)
+    },
+  
+    {
+    path: 'auth/registro',
+    loadComponent: () =>
+        import('./features/auth/pages/registro/registro')
+      .then(m => m.Registro)
+    },
+
+    {
+    path: 'verificar-codigo',
+    loadComponent: () =>
+      import('./features/auth/pages/verificar-codigo/verificar-codigo')
+        .then(m => m.VerificarCodigo)
+  },
+
+  {
+    path: 'registro-admin',
+    loadComponent: () =>
+      import('./features/auth/pages/registro-admin/registro-admin')
+        .then(m => m.RegistroAdmin)
   },
   
-  {
-  path: 'auth/registro',
-  loadComponent: () =>
-    import('./features/auth/pages/register-page/register-page')
-      .then(m => m.RegisterPage)
-},
-
   {
     path: '**',
     redirectTo: ''
