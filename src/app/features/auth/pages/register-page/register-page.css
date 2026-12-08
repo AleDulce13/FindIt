@@ -1,0 +1,106 @@
+.login-section {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 60%, #ede9fe 100%);
+}
+
+.login-card {
+  width: 100%;
+   max-width: 420px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px 40px;
+  box-shadow:   0 20px 50px rgba(76, 29, 149, 0.25),
+    0 6px 16px rgba(76, 29, 149, 0.12);
+}
+
+.login-brand { text-align: center; margin-bottom: 24px; }
+.login-brand i { font-size: 40px; color: #4c1dbf; }
+.login-brand h2 { margin: 8px 0 4px; color: #1e1b4b; }  
+.login-brand p { margin: 0; color: #64748b; font-size: 14px; }
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e1b4b;
+  margin-bottom: 16px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.login-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: #4c1dbf;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.error { color: #dc2626; font-size: 14px; margin: 0 0 12px; }
+
+.login-links {
+  text-align: center;
+   margin: 12px 0 20px; 
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #6d28d9;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.login-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #ede9fe;
+  text-align: center;
+}
+
+.login-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.create-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 4px;
+  color: #6d28d9;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

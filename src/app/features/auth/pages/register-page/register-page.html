@@ -1,0 +1,42 @@
+<section class="login-section">
+  <div class="login-card">
+    <div class="login-brand">
+      <i class="bi bi-person-plus-fill"></i>
+      <h2>Crear cuenta</h2>
+      <p>Regístrate con tu cuenta institucional.</p>
+    </div>
+
+    <form>
+      <label>
+        Nombre completo
+        <input type="text" placeholder="Tu nombre" />
+      </label>
+
+      <label>
+        Correo
+        <input type="email" placeholder="correo@universidad.edu" />
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" placeholder="••••••••" />
+      </label>
+
+      <label>
+        Confirmar contraseña
+        <input type="password" placeholder="••••••••" />
+      </label>
+
+      <button type="button" class="login-button" disabled title="Próximamente">
+        Crear cuenta
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>
+        ¿Ya tienes cuenta?
+        <a routerLink="/auth/login" class="create-link">Iniciar sesión</a>
+      </p>
+    </div>
+  </div>
+</section>

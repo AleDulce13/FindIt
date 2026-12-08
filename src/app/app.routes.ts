@@ -9,6 +9,20 @@ export const routes: Routes = [
   },
 
   {
+    path: 'auth/login',
+    loadComponent: () =>
+      import('./features/auth/pages/login-page/login-page')
+        .then(m => m.LoginPage)
+  },
+  
+  {
+  path: 'auth/registro',
+  loadComponent: () =>
+    import('./features/auth/pages/register-page/register-page')
+      .then(m => m.RegisterPage)
+},
+
+  {
     path: '**',
     redirectTo: ''
   }

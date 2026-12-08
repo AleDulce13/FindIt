@@ -1,0 +1,41 @@
+<section class="login-section">
+  <div class="login-card">
+    <div class="login-brand">
+      <i class="bi bi-shield-lock-fill"></i>
+      <h2>Iniciar sesión</h2>
+      <p>Accede con tu cuenta institucional.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <label>
+        Correo
+        <input type="email" formControlName="email" placeholder="correo@universidad.edu" />
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" formControlName="password" placeholder="••••••••" />
+      </label>
+
+      @if (errorMsg) {
+        <p class="error">{{ errorMsg }}</p>
+      }
+
+      <button type="submit" class="login-button" [disabled]="form.invalid || loading">
+        {{ loading ? 'Entrando...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+    <div class="login-links">
+  <a href="javascript:void(0)" class="forgot-link" title="Próximamente">
+    ¿Olvidaste tu contraseña?
+  </a>
+</div>
+
+<div class="login-footer">
+  <p>
+    ¿No tienes cuenta?
+    <a routerLink="/auth/registro" class="create-link"> Registrate </a>
+  </p>
+</div>
+  </div>
+</section>
