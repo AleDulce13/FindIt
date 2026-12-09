@@ -1,0 +1,46 @@
+
+stages:
+  - build
+  - test
+  - deploy
+
+# ETAPA 1: COMPILAR ANGULAR
+build-frontend:
+  stage: build
+  image: node:22
+  script:
+    - npm ci
+    - npm run build
+    - mkdir -p public
+    - cp -r dist/*/browser/. public/
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 day
+
+# ETAPA 2: VERIFICAR LA APLICACION
+test-frontend:
+  stage: test
+  image: node:22
+  needs:
+    - job: build-frontend
+      artifacts: true
+  script:
+    - test -f public/index.html
+    - echo "Frontend Angular compilado correctamente"
+
+# ETAPA 3: PUBLICAR EN GITLAB PAGES
+pages:
+  stage: deploy
+  image: alpine:latest
+  needs:
+    - job: build-frontend
+      artifacts: true
+    - job: test-frontend
+  script:
+    - echo "Publicando FindIt en GitLab Pages"
+    - test -f public/index.html
+  pages:
+    publish: public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
