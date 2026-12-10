@@ -1,0 +1,70 @@
+
+<article class="report-card">
+
+  <!-- IMAGEN -->
+  <div class="report-image">
+
+    <img
+      [src]="reporte.imagenUrl || '/Icono.png'"
+      [alt]="reporte.titulo">
+
+    <span
+      class="status-badge"
+      [class.lost]="reporte.tipo === 1"
+      [class.found]="reporte.tipo === 2">
+
+      {{ reporte.tipo === 1 ? 'Perdido' : 'Encontrado' }}
+
+    </span>
+
+  </div>
+
+  <!-- INFORMACIÓN -->
+  <div class="report-information">
+
+    <h3>{{ reporte.titulo }}</h3>
+
+    <p class="report-description">
+      {{ reporte.descripcion }}
+    </p>
+
+    <div class="report-metadata">
+
+      <span>
+        <i class="bi bi-geo-alt-fill"></i>
+        {{ reporte.lugar }}
+      </span>
+
+      <span>
+        <i class="bi bi-calendar3"></i>
+        {{ reporte.fechaPublicacion | date:'dd/MM/yyyy' }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- PIE DE TARJETA -->
+  <div class="report-footer">
+
+    <div class="report-user">
+      <div class="default-avatar">
+        <i class="bi bi-person-fill"></i>
+      </div>
+
+      <span>{{ reporte.nombreUsuario || 'Usuario' }}</span>
+    </div>
+
+    <button
+      type="button"
+      class="details-button"
+      (click)="abrirDetalle()">
+
+      Ver detalles
+      <i class="bi bi-arrow-right"></i>
+
+    </button>
+
+  </div>
+
+</article>

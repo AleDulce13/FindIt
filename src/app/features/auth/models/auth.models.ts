@@ -6,6 +6,9 @@ export interface LoginDto {
 
 export interface AuthResponse {
   token: string;
+  usuarioId: string;
+  nombreCompleto: string;
+  email: string;
   rol: string;
-  mensaje?: string;
+  comunidadId: number;
 }

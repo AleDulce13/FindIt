@@ -35,7 +35,14 @@ export const routes: Routes = [
       import('./features/auth/pages/registro-admin/registro-admin')
         .then(m => m.RegistroAdmin)
   },
-  
+
+  {
+  path: 'home',
+  loadComponent: () =>
+    import('./features/Home/pages/home/home')
+      .then(m => m.Home)
+},
+
   {
     path: '**',
     redirectTo: ''

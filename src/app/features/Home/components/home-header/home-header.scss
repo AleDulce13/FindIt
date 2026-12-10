@@ -1,0 +1,106 @@
+
+.topbar {
+  width: 100%;
+  min-height: 85px;
+  padding: 0 35px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.community-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.community-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eeeaff;
+  color: #7157d9;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.community-heading h2 {
+  margin: 0;
+  color: #292638;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.community-heading p {
+  margin: 4px 0 0;
+  color: #9693a2;
+  font-size: 12px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #302d3c;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #7157d9;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-profile > i {
+  color: #9995a5;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    min-height: 72px;
+    padding: 0 15px;
+  }
+
+  .community-heading h2 {
+    font-size: 13px;
+  }
+
+  .community-heading p {
+    font-size: 10px;
+  }
+
+  .user-profile {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .user-avatar {
+    width: 35px;
+    height: 35px;
+  }
+}

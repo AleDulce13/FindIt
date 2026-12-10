@@ -1,0 +1,242 @@
+
+<main class="home-container">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <i class="bi bi-geo-alt-fill"></i>
+      <h1>Find<span>It</span></h1>
+    </div>
+
+    <nav class="sidebar-menu">
+
+      <a class="menu-item active" routerLink="/home">
+        <i class="bi bi-house-door-fill"></i>
+        <span>Inicio</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-item"
+        (click)="irAMisReportes()">
+        <i class="bi bi-briefcase-fill"></i>
+        <span>Mis reportes</span>
+      </button>
+
+      <button
+        type="button"
+        class="menu-item"
+        (click)="irANotificaciones()">
+        <i class="bi bi-bell-fill"></i>
+        <span>Notificaciones</span>
+      </button>
+
+      <a class="menu-item" routerLink="/configuracion">
+        <i class="bi bi-gear-fill"></i>
+        <span>Configuración</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-item logout"
+        (click)="cerrarSesion()">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Cerrar sesión</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <p>
+        Tu comunidad,
+        <strong>más conectada</strong>
+      </p>
+      <i class="bi bi-bank"></i>
+    </div>
+
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <section class="main-content">
+
+    <!-- HEADER -->
+    <app-home-header
+    [nombreComunidad]="nombreComunidad"
+    [nombreInstitucion]="nombreInstitucion"
+    [nombreUsuario]="nombreUsuario">
+    </app-home-header>
+
+    <div class="dashboard-content">
+
+      <!-- BIENVENIDA -->
+      <section class="welcome-banner">
+
+        <div class="welcome-text">
+          <h2>¡Bienvenido a FindIt!</h2>
+
+          <p>
+            Conecta con tu comunidad y encuentra lo que necesitas.
+          </p>
+        </div>
+
+        <div class="welcome-icon">
+          <i class="bi bi-search"></i>
+          <i class="bi bi-backpack-fill"></i>
+        </div>
+
+      </section>
+
+      <!-- BUSCADOR Y BOTÓN -->
+      <section class="search-section">
+
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            [(ngModel)]="busqueda"
+            (ngModelChange)="aplicarFiltros()"
+            placeholder="Buscar objetos...">
+        </div>
+
+        <button
+          type="button"
+          class="create-button"
+          (click)="crearReporte()">
+
+          <i class="bi bi-pencil-square"></i>
+          Crear reporte
+
+        </button>
+
+      </section>
+
+      <!-- FILTROS -->
+      <section class="filters-section">
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.selected]="filtroSeleccionado === 'Todos'"
+          (click)="cambiarFiltro('Todos')">
+
+          <i class="bi bi-grid-fill"></i>
+          Todos
+
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.selected]="filtroSeleccionado === 'Perdido'"
+          (click)="cambiarFiltro('Perdido')">
+
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          Perdidos
+
+        </button>
+
+        <button
+          type="button"
+          class="filter-button"
+          [class.selected]="filtroSeleccionado === 'Encontrado'"
+          (click)="cambiarFiltro('Encontrado')">
+
+          <i class="bi bi-check-circle-fill"></i>
+          Encontrados
+
+        </button>
+
+      </section>
+
+      <!-- TÍTULO DE PUBLICACIONES -->
+      <section class="reports-heading">
+
+        <div>
+          <h2>Reportes de la comunidad</h2>
+
+          <p>
+            Consulta los objetos perdidos y encontrados.
+          </p>
+        </div>
+
+        <span class="report-count">
+          {{ reportesFiltrados.length }} publicaciones
+        </span>
+
+      </section>
+
+      <!-- CARGANDO -->
+      @if (cargando) {
+
+        <div class="state-message">
+          <div class="spinner"></div>
+          <p>Cargando reportes...</p>
+        </div>
+
+      }
+
+      <!-- ERROR -->
+      @else if (error) {
+
+        <div class="state-message error-state">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          <p>{{ error }}</p>
+
+          <button
+            type="button"
+            (click)="cargarReportes()">
+            Intentar nuevamente
+          </button>
+
+        </div>
+
+      }
+
+      <!-- SIN REPORTES -->
+      @else if (reportesFiltrados.length === 0) {
+
+        <div class="state-message empty-state">
+
+          <i class="bi bi-search"></i>
+
+          <h3>No encontramos publicaciones</h3>
+
+          <p>
+            Todavía no hay reportes que coincidan con tu búsqueda.
+          </p>
+
+          <button
+            type="button"
+            (click)="cambiarFiltro('Todos'); busqueda = ''; aplicarFiltros()">
+            Ver todos los reportes
+          </button>
+
+        </div>
+
+      }
+
+      <!-- TARJETAS DE REPORTES -->
+      @else {
+
+        <section class="reports-grid">
+
+          @for (reporte of reportesFiltrados; track reporte.id) {
+            <app-report-card
+                [reporte]="reporte"
+                (verDetalle)="verDetalles($event)">
+            </app-report-card>
+            }
+
+        </section>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>

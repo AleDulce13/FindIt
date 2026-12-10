@@ -140,46 +140,80 @@ export class Login {
 
         this.cargando = false;
 
-        if (!respuesta.token || !respuesta.rol) {
+        if (
+          !respuesta.token ||
+          !respuesta.rol ||
+          !respuesta.nombreCompleto ||
+          !respuesta.usuarioId
+        ) {
 
           this.error = 'La respuesta de autenticación no es válida.';
           return;
 
         }
 
-        // GUARDAR TOKEN
-        localStorage.setItem('token', respuesta.token);
-
-        // OBTENER EL ROL REAL DEVUELTO POR LA API
+        // OBTENER EL ROL REAL
         const rol = respuesta.rol.toLowerCase();
 
-        if (rol === 'alumno') {
-
-          if (this.tipoUsuario !== 'alumno') {
-            localStorage.removeItem('token');
-            this.error = 'Esta cuenta no corresponde a un administrador.';
-            return;
-          }
-
-          this.router.navigate(['/inicio-alumno']);
-
-        } else if (
-          rol === 'administradoruniversidad' ||
-          rol === 'administradorsistema'
+        // VALIDAR TIPO DE CUENTA
+        if (
+          rol === 'alumno' &&
+          this.tipoUsuario !== 'alumno'
         ) {
 
-          if (this.tipoUsuario !== 'admin') {
-            localStorage.removeItem('token');
-            this.error = 'Esta cuenta no corresponde a un alumno.';
-            return;
-          }
+          this.error = 'Esta cuenta no corresponde a un administrador.';
+          return;
 
-          this.router.navigate(['/admin']);
+        }
+
+        if (
+          (
+            rol === 'administradoruniversidad' ||
+            rol === 'administradorsistema'
+          ) &&
+          this.tipoUsuario !== 'admin'
+        ) {
+
+          this.error = 'Esta cuenta no corresponde a un alumno.';
+          return;
+
+        }
+
+        if (
+          rol !== 'alumno' &&
+          rol !== 'administradoruniversidad' &&
+          rol !== 'administradorsistema'
+        ) {
+
+          this.error = 'El rol de usuario no está reconocido.';
+          return;
+
+        }
+
+        // GUARDAR INFORMACIÓN DE LA SESIÓN
+        localStorage.setItem('token', respuesta.token);
+        localStorage.setItem('nombreUsuario', respuesta.nombreCompleto);
+        localStorage.setItem('usuarioId', respuesta.usuarioId);
+        localStorage.setItem('email', respuesta.email);
+        localStorage.setItem('rol', respuesta.rol);
+        localStorage.setItem(
+          'comunidadId',
+          String(respuesta.comunidadId ?? '')
+        );
+
+        console.log('Sesión iniciada correctamente');
+        console.log('Usuario:', respuesta.nombreCompleto);
+        console.log('Rol:', respuesta.rol);
+        console.log('Comunidad:', respuesta.comunidadId);
+
+        // REDIRECCIONAR SEGÚN EL ROL
+        if (rol === 'alumno') {
+
+          this.router.navigate(['/home']);
 
         } else {
 
-          localStorage.removeItem('token');
-          this.error = 'El rol de usuario no está reconocido.';
+          this.router.navigate(['/admin']);
 
         }
 
@@ -231,5 +265,5 @@ export class Login {
     this.router.navigate(['/']);
 
   }
-}
 
+}
